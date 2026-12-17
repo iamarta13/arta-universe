@@ -1206,7 +1206,7 @@ async function openPublicProfile(uname) {
  document.getElementById("publicProfileContent").innerHTML = '<p class="notice">دارم پروفایل رو میارم...</p>';
 
  const { data, error } = await db.from("profiles")
-  .select("user_id,username,display_name,bio,avatar_url,created_at")
+  .select("user_id,username,display_name,bio,avatar_url,updated_at")
   .eq("username", uname)
   .maybeSingle();
 
@@ -1375,7 +1375,7 @@ async function loadOwner(){
 
 async function loadMembers(){
  const grid=document.getElementById("membersGrid");
- const {data,error}=await db.from("profiles").select("user_id,username,display_name,bio,avatar_url,created_at").order("created_at",{ascending:false}).limit(13);
+ const {data,error}=await db.from("profiles").select("user_id,username,display_name,bio,avatar_url,updated_at").order("updated_at",{ascending:false}).limit(13);
  if(error||!data){grid.innerHTML='<p class="notice">نشد آدمای این دنیا رو بیارم.</p>';return;}
  data.forEach(p=>{profilesById[p.user_id]=p;});
  members=data.filter(p=>p.user_id!==ownerId).slice(0,12);
@@ -1409,7 +1409,7 @@ async function renderOthers(){
  }
  const missing=[...new Set(list.map(a=>a.user_id))].filter(id=>!profilesById[id]);
  if(missing.length){
-  const {data}=await db.from("profiles").select("user_id,username,display_name,bio,avatar_url,created_at").in("user_id",missing);
+  const {data}=await db.from("profiles").select("user_id,username,display_name,bio,avatar_url,updated_at").in("user_id",missing);
   (data||[]).forEach(p=>{profilesById[p.user_id]=p;});
  }
  grid.innerHTML=list.map((a,i)=>articleCard(a,i,true)).join("");
