@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,6 +7,7 @@
 <title>پنل مدیریت | ARTA'S UNIVERSE</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -22,20 +24,25 @@
  --red:#874b55;
  --green:#577b69;
 }
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:var(--bg);
  color:var(--ivory);
  font-family:'Vazirmatn',sans-serif;
 }
+
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+
 header{
  background:#17151b;
  border-bottom:1px solid var(--line);
  padding:18px 25px;
 }
+
 .header-inner{
  max-width:1250px;
  margin:auto;
@@ -44,17 +51,21 @@ header{
  align-items:center;
  gap:15px;
 }
+
 .logo{
  font-weight:800;
  font-size:19px;
  letter-spacing:1px;
 }
+
 .logo span{color:var(--silver)}
+
 .container{
  max-width:1250px;
  margin:35px auto;
  padding:0 22px;
 }
+
 .panel{
  background:var(--panel);
  border:1px solid var(--line);
@@ -62,17 +73,20 @@ header{
  padding:22px;
  margin-bottom:22px;
 }
+
 h1,h2,h3{margin-top:0}
 h1{font-size:25px}
 h2{font-size:19px}
 h3{font-size:16px}
 p{line-height:2}
+
 label{
  display:block;
  color:var(--silver);
  font-size:12px;
  margin:14px 0 7px;
 }
+
 input,textarea,select{
  width:100%;
  background:#111114;
@@ -82,14 +96,17 @@ input,textarea,select{
  color:var(--ivory);
  outline:none;
 }
+
 input:focus,textarea:focus,select:focus{
  border-color:var(--violet);
 }
+
 textarea{
  min-height:130px;
  resize:vertical;
  line-height:2;
 }
+
 .btn{
  border:1px solid var(--violet);
  background:var(--plum);
@@ -98,26 +115,32 @@ textarea{
  border-radius:8px;
  font-size:12px;
 }
+
 .btn:hover{background:#493650}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
 .btn.secondary{
  background:transparent;
  border-color:var(--line);
 }
+
 .btn.danger{
  background:#46252c;
  border-color:var(--red);
 }
+
 .btn.success{
  background:#233b30;
  border-color:var(--green);
 }
+
 .tabs{
  display:flex;
  gap:9px;
  flex-wrap:wrap;
  margin:25px 0;
 }
+
 .tab{
  padding:10px 17px;
  border-radius:8px;
@@ -126,22 +149,26 @@ textarea{
  border:1px solid var(--line);
  font-size:12px;
 }
+
 .tab.active{
  background:var(--plum);
  border-color:var(--violet);
  color:white;
 }
+
 .form-grid{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:15px;
 }
+
 .actions{
  display:flex;
  gap:8px;
  flex-wrap:wrap;
  margin-top:15px;
 }
+
 .card{
  background:var(--panel2);
  border:1px solid var(--line);
@@ -149,12 +176,15 @@ textarea{
  padding:17px;
  margin:13px 0;
 }
+
 .card h3{line-height:1.8}
+
 .meta{
  font-size:11px;
  color:var(--muted);
  line-height:2;
 }
+
 .content-preview{
  font-size:13px;
  color:#c7beca;
@@ -163,6 +193,7 @@ textarea{
  max-height:120px;
  overflow:auto;
 }
+
 .notice{
  padding:12px;
  border-radius:8px;
@@ -172,8 +203,10 @@ textarea{
  line-height:2;
  margin:12px 0;
 }
+
 .error{color:#e6a1a8}
 .success-text{color:#a7d2b9}
+
 .preview{
  display:none;
  width:260px;
@@ -183,6 +216,7 @@ textarea{
  border-radius:9px;
  margin-top:12px;
 }
+
 .article-image{
  width:110px;
  height:85px;
@@ -191,6 +225,7 @@ textarea{
  float:left;
  margin:0 0 10px 15px;
 }
+
 .empty{
  text-align:center;
  padding:30px;
@@ -198,29 +233,35 @@ textarea{
  border:1px dashed var(--line);
  border-radius:10px;
 }
+
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:12px;
  margin:18px 0;
 }
+
 .stat{
  background:var(--panel2);
  border:1px solid var(--line);
  border-radius:10px;
  padding:15px;
 }
+
 .stat strong{
  display:block;
  font-size:25px;
  color:var(--silver);
 }
+
 .stat span{
  font-size:11px;
  color:var(--muted);
 }
+
 .hidden{display:none!important}
 small{color:var(--silver)}
+
 @media(max-width:650px){
  .form-grid{grid-template-columns:1fr}
  .stats{grid-template-columns:1fr}
@@ -248,13 +289,17 @@ small{color:var(--silver)}
 <section class="panel" id="loginPanel">
  <h1>ورود مدیر</h1>
  <p class="meta">برای دسترسی به پنل مدیریت وارد حساب کاربری مدیر شو.</p>
+
  <label>ایمیل</label>
  <input id="loginEmail" type="email" dir="ltr" placeholder="Email">
+
  <label>رمز عبور</label>
  <input id="loginPassword" type="password" dir="ltr" placeholder="Password">
+
  <div class="actions">
   <button class="btn" id="loginButton" onclick="login()">ورود به پنل</button>
  </div>
+
  <div id="loginMessage" class="notice hidden"></div>
 </section>
 
@@ -276,6 +321,7 @@ small{color:var(--silver)}
 
   <div class="panel">
    <h2 id="articleFormTitle">ایجاد مقاله جدید</h2>
+
    <input type="hidden" id="editArticleId">
 
    <label>عنوان مقاله</label>
@@ -348,6 +394,7 @@ small{color:var(--silver)}
     <h2>مقاله‌های ارسالی کاربران</h2>
     <button class="btn secondary" onclick="loadSubmissions()">به‌روزرسانی</button>
    </div>
+
    <div id="submissionsList">
     <div class="empty">در حال بارگذاری...</div>
    </div>
@@ -366,10 +413,12 @@ small{color:var(--silver)}
      <strong id="pendingCount">۰</strong>
      <span>در انتظار بررسی</span>
     </div>
+
     <div class="stat">
      <strong id="publishedCount">۰</strong>
      <span>منتشرشده</span>
     </div>
+
     <div class="stat">
      <strong id="rejectedCount">۰</strong>
      <span>ردشده</span>
@@ -393,10 +442,13 @@ small{color:var(--silver)}
 </main>
 
 <script>
-const SUPABASE_URL = 'https://zfjgkefuctgjpaddaimj.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_JGy2JSnixov8SpFbl_0Kww_u-lCA7WZ';
+const SUPABASE_URL='https://zfjgkefuctgjpaddaimj.supabase.co';
+const SUPABASE_KEY='sb_publishable_JGy2JSnixov8SpFbl_0Kww_u-lCA7WZ';
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 let currentUser=null;
 let allComments=[];
@@ -481,6 +533,7 @@ async function uploadCover(file){
   throw new Error('حجم تصویر باید کمتر از ۵ مگابایت باشد.');
 
  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
  const path=`${currentUser.id}/${Date.now()}-${safeName}`;
 
  const {error}=await db.storage
@@ -533,6 +586,7 @@ async function login(){
  }
 
  currentUser=data.user;
+
  await initializeAdmin();
 }
 
@@ -543,21 +597,32 @@ async function initializeAdmin(){
   if(!isAdmin){
    await db.auth.signOut();
    currentUser=null;
-   showMessage('loginMessage','این حساب دسترسی مدیریت ندارد.',true);
+
+   showMessage(
+    'loginMessage',
+    'این حساب دسترسی مدیریت ندارد.',
+    true
+   );
+
    return;
   }
 
   $('loginPanel').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
 
-  $('adminWelcome').textContent='خوش آمدی. دسترسی مدیریت تأیید شد.';
+  $('adminWelcome').textContent=
+   'خوش آمدی. دسترسی مدیریت تأیید شد.';
 
   await loadArticles();
   await loadSubmissions();
   await loadComments();
 
  }catch(e){
-  showMessage('loginMessage','خطا در بررسی دسترسی: '+e.message,true);
+  showMessage(
+   'loginMessage',
+   'خطا در بررسی دسترسی: '+e.message,
+   true
+  );
  }
 }
 
@@ -567,6 +632,7 @@ async function restoreSession(){
  if(!session)return;
 
  currentUser=session.user;
+
  await initializeAdmin();
 }
 
@@ -578,6 +644,7 @@ async function logout(){
  $('dashboard').classList.add('hidden');
  $('loginPanel').classList.remove('hidden');
 }
+</script>
 
 function normalizeCategory(value){
  const map={
@@ -653,23 +720,35 @@ async function saveArticle(){
   let result;
 
   if(id){
-   result=await db.from('articles').update(payload).eq('id',id);
+   result=await db
+    .from('articles')
+    .update(payload)
+    .eq('id',id);
   }else{
-   result=await db.from('articles').insert({
-    ...payload,
-    author_id:currentUser.id
-   });
+   result=await db
+    .from('articles')
+    .insert({
+     ...payload,
+     author_id:currentUser.id
+    });
   }
 
   if(result.error)throw result.error;
 
-  showMessage('articleMessage',id?'مقاله ویرایش شد.':'مقاله با موفقیت ایجاد شد.');
+  showMessage(
+   'articleMessage',
+   id?'مقاله ویرایش شد.':'مقاله با موفقیت ایجاد شد.'
+  );
 
   clearArticleForm();
   await loadArticles();
 
  }catch(e){
-  showMessage('articleMessage','خطا در ذخیره مقاله: '+e.message,true);
+  showMessage(
+   'articleMessage',
+   'خطا در ذخیره مقاله: '+e.message,
+   true
+  );
  }finally{
   button.disabled=false;
   button.textContent='ذخیره مقاله';
@@ -713,17 +792,26 @@ async function loadArticles(){
    <p class="content-preview">${esc(a.excerpt||'')}</p>
 
    <div class="actions">
-    <button class="btn" onclick="editArticle(${Number(a.id)})">ویرایش</button>
-    <button class="btn secondary" onclick="togglePublish(${Number(a.id)},${!a.is_published})">
+    <button class="btn" onclick="editArticle(${Number(a.id)})">
+     ویرایش
+    </button>
+
+    <button class="btn secondary"
+     onclick="togglePublish(${Number(a.id)},${!a.is_published})">
      ${a.is_published?'تبدیل به پیش‌نویس':'انتشار'}
     </button>
-    <button class="btn danger" onclick="deleteArticle(${Number(a.id)})">حذف</button>
+
+    <button class="btn danger" onclick="deleteArticle(${Number(a.id)})">
+     حذف
+    </button>
    </div>
 
    <div style="clear:both"></div>
   </div>
  `).join('');
-}async function editArticle(id){
+}
+
+async function editArticle(id){
  const {data,error}=await db
   .from('articles')
   .select('*')
@@ -739,6 +827,7 @@ async function loadArticles(){
  $('articleTitle').value=data.title||'';
 
  const category=normalizeCategory(data.category);
+
  const categorySelect=$('articleCategory');
 
  const hasOption=[...categorySelect.options]
@@ -853,6 +942,7 @@ async function loadSubmissions(){
 
   return `
    <div class="card">
+
     ${s.cover_image_url?`
      <img class="article-image" src="${esc(s.cover_image_url)}" alt="">
     `:''}
@@ -875,22 +965,28 @@ async function loadSubmissions(){
      <summary style="cursor:pointer;color:var(--silver);font-size:12px">
       مشاهده متن کامل
      </summary>
-     <div class="content-preview" style="max-height:350px;margin-top:12px">
+
+     <div class="content-preview"
+      style="max-height:350px;margin-top:12px">
       ${esc(s.content)}
      </div>
     </details>
 
     <div class="actions">
      ${s.status==='pending'?`
-      <button class="btn success" onclick="approveSubmission(${Number(s.id)})">
+      <button class="btn success"
+       onclick="approveSubmission(${Number(s.id)})">
        تأیید و انتشار
       </button>
-      <button class="btn danger" onclick="rejectSubmission(${Number(s.id)})">
+
+      <button class="btn danger"
+       onclick="rejectSubmission(${Number(s.id)})">
        رد مقاله
       </button>
      `:''}
 
-     <button class="btn danger" onclick="deleteSubmission(${Number(s.id)})">
+     <button class="btn danger"
+      onclick="deleteSubmission(${Number(s.id)})">
       حذف درخواست
      </button>
     </div>
@@ -949,7 +1045,10 @@ async function approveSubmission(id){
   .eq('id',id);
 
  if(updateError){
-  alert('مقاله منتشر شد، اما وضعیت درخواست به‌روزرسانی نشد: '+updateError.message);
+  alert(
+   'مقاله منتشر شد، اما وضعیت درخواست به‌روزرسانی نشد: '+
+   updateError.message
+  );
   return;
  }
 
@@ -1063,6 +1162,7 @@ async function renderComments(){
 
  box.innerHTML=list.map(c=>`
   <div class="card">
+
    <div class="meta">
     نویسنده: @${esc(c.author_name||'کاربر')}
     |
@@ -1078,25 +1178,31 @@ async function renderComments(){
    </div>
 
    <div class="actions">
+
     ${c.status!=='published'?`
-     <button class="btn success" onclick="updateComment(${Number(c.id)},'published')">
+     <button class="btn success"
+      onclick="updateComment(${Number(c.id)},'published')">
       انتشار نظر
      </button>
     `:''}
 
     ${c.status!=='rejected'?`
-     <button class="btn danger" onclick="updateComment(${Number(c.id)},'rejected')">
+     <button class="btn danger"
+      onclick="updateComment(${Number(c.id)},'rejected')">
       رد نظر
      </button>
     `:''}
 
-    <button class="btn secondary" onclick="updateComment(${Number(c.id)},'pending')">
+    <button class="btn secondary"
+     onclick="updateComment(${Number(c.id)},'pending')">
      بازگردانی به انتظار
     </button>
 
-    <button class="btn danger" onclick="deleteComment(${Number(c.id)})">
+    <button class="btn danger"
+     onclick="deleteComment(${Number(c.id)})">
      حذف نظر
     </button>
+
    </div>
   </div>
  `).join('');
