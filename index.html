@@ -276,8 +276,20 @@ footer h4{font-size:14px;color:var(--silver);margin:0 0 6px}
 }
 
 
-.article-author{margin:12px 0;color:var(--silver);font-size:13px;cursor:pointer}
-.article-author:hover{color:var(--ember)}
+/* Clean, RTL-safe article byline */
+.article-author{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:16px 0 8px;padding:0;border:0;background:transparent;color:var(--silver);font-size:13px;line-height:1.6;text-align:right;direction:rtl;unicode-bidi:isolate;vertical-align:middle;cursor:pointer;text-decoration:none}
+.article-author:hover{color:var(--ivory)}
+.author-avatar{display:block;flex:0 0 34px;width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(205,184,238,.35)}
+.author-avatar-fallback{display:flex;align-items:center;justify-content:center;background:var(--panel2);color:var(--ivory);font-size:14px;font-weight:700}
+.author-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+.author-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;color:var(--muted);font-size:12px}
+.author-main strong{color:var(--ivory);font-size:14px;font-weight:650}
+.author-handle{color:var(--muted);font-size:11px;direction:ltr;unicode-bidi:isolate}
+.article-author-compact{gap:7px;margin:0;font-size:12px}
+.article-author-compact .author-avatar{width:26px;height:26px;flex-basis:26px}
+.article-author-compact .author-main{font-size:11px}
+.article-author-compact .author-main strong{font-size:12px}
+.article-author-compact .author-handle{font-size:10px}
 .article-actions{display:flex;gap:10px;margin:18px 0 24px}
 .comment-reply{margin-top:8px;padding:5px 13px;font-size:12px}
 #commentsList .comment .comment{border-bottom:0;border-inline-start:1px solid var(--line);padding-inline-start:14px}
@@ -1349,10 +1361,11 @@ function isOthers(a){return !!(ownerId&&a.user_id&&a.user_id!==ownerId);}
 function authorBadge(profile,userId="",compact=false){
  const p=profile||{};
  const display=p.display_name||p.username||"نویسنده";
- const handle=p.username?`<small>@${escapeHTML(p.username)}</small>`:(userId?`<small>عضو نویسنده</small>`:`<small>تیم تحریریه</small>`);
+ const handle=p.username?`<span class="author-handle" dir="ltr">@${escapeHTML(p.username)}</span>`:"";
  const avatar=p.avatar_url?`<img class="author-avatar" src="${escapeHTML(p.avatar_url)}" alt="" loading="lazy">`:`<span class="author-avatar author-avatar-fallback">${escapeHTML((display||"ن").trim().charAt(0))}</span>`;
- const inner=`${avatar}<span class="author-copy"><span class="author-kicker">ARTICLE AUTHOR</span><strong>${escapeHTML(display)}</strong>${handle}</span>`;
- return p.username?`<span class="article-author profile-link" data-u="${escapeHTML(p.username)}" onclick="event.stopPropagation();openPublicProfile(this.dataset.u)">${inner}</span>`:`<span class="article-author">${inner}</span>`;
+ const inner=`${avatar}<span class="author-copy"><span class="author-main">نوشته‌شده توسط <strong>${escapeHTML(display)}</strong></span>${handle}</span>`;
+ const cls=compact?"article-author article-author-compact":"article-author";
+ return p.username?`<span class="${cls} profile-link" dir="rtl" data-u="${escapeHTML(p.username)}" onclick="event.stopPropagation();openPublicProfile(this.dataset.u)">${inner}</span>`:`<span class="${cls}" dir="rtl">${inner}</span>`;
 }
 
 function articleCard(a,i=0,showAuthor=false){
@@ -1455,7 +1468,7 @@ async function openArticle(id){
  document.getElementById("homePage").style.display="none";
  document.getElementById("articlePage").classList.add("active");
   let author=profilesById[article.user_id];
-  if(!author && article.user_id){const found=await db.from("profiles").select("user_id,username,display_name").eq("user_id",article.user_id).maybeSingle();author=found.data||null;if(author)profilesById[article.user_id]=author;}
+  if(!author && article.user_id){const found=await db.from("profiles").select("user_id,username,display_name,avatar_url").eq("user_id",article.user_id).maybeSingle();author=found.data||null;if(author)profilesById[article.user_id]=author;}
   const authorLine=authorBadge(author,article.user_id);
  document.getElementById("articleContent").innerHTML=`
   <div class="tag">${escapeHTML(categoryNames[article.category]||article.category||"ARTICLE")}</div>
