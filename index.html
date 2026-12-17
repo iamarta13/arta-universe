@@ -1346,9 +1346,18 @@ async function loadArticles(){
 
 function isOthers(a){return !!(ownerId&&a.user_id&&a.user_id!==ownerId);}
 
+function authorBadge(profile,userId="",compact=false){
+ const p=profile||{};
+ const display=p.display_name||p.username||"نویسنده";
+ const handle=p.username?`<small>@${escapeHTML(p.username)}</small>`:(userId?`<small>عضو نویسنده</small>`:`<small>تیم تحریریه</small>`);
+ const avatar=p.avatar_url?`<img class="author-avatar" src="${escapeHTML(p.avatar_url)}" alt="" loading="lazy">`:`<span class="author-avatar author-avatar-fallback">${escapeHTML((display||"ن").trim().charAt(0))}</span>`;
+ const inner=`${avatar}<span class="author-copy"><span class="author-kicker">ARTICLE AUTHOR</span><strong>${escapeHTML(display)}</strong>${handle}</span>`;
+ return p.username?`<span class="article-author profile-link" data-u="${escapeHTML(p.username)}" onclick="event.stopPropagation();openPublicProfile(this.dataset.u)">${inner}</span>`:`<span class="article-author">${inner}</span>`;
+}
+
 function articleCard(a,i=0,showAuthor=false){
   const p=profilesById[a.user_id];
-  const by=p?`<span class="byline profile-link" data-u="${escapeHTML(p.username||"")}" onclick="event.stopPropagation();openPublicProfile(this.dataset.u)">نویسنده: ${escapeHTML(p.display_name||p.username||"کاربر")} <small dir="ltr">@${escapeHTML(p.username||"")}</small></span>`:'<span class="byline">نویسنده</span>';
+  const by=authorBadge(p,a.user_id,true);
  return `
   <article class="article-card reveal" style="--d:${(i%3)*70}ms" onclick="openArticle(${Number(a.id)})">
    <div class="article-cover">${a.cover_image_url?`<img src="${escapeHTML(a.cover_image_url)}" alt="" loading="lazy" decoding="async">`:""}</div>
@@ -1447,7 +1456,7 @@ async function openArticle(id){
  document.getElementById("articlePage").classList.add("active");
   let author=profilesById[article.user_id];
   if(!author && article.user_id){const found=await db.from("profiles").select("user_id,username,display_name").eq("user_id",article.user_id).maybeSingle();author=found.data||null;if(author)profilesById[article.user_id]=author;}
-  const authorLine=author?`<div class="article-author profile-link" data-u="${escapeHTML(author.username||"")}" onclick="openPublicProfile(this.dataset.u)">نویسنده: <strong>${escapeHTML(author.display_name||author.username||"کاربر")}</strong> <small dir="ltr">@${escapeHTML(author.username||"")}</small></div>`:"";
+  const authorLine=authorBadge(author,article.user_id);
  document.getElementById("articleContent").innerHTML=`
   <div class="tag">${escapeHTML(categoryNames[article.category]||article.category||"ARTICLE")}</div>
   <h1>${escapeHTML(article.title)}</h1>
