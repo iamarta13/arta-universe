@@ -1,0 +1,523 @@
+```
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت | ARTA'S UNIVERSE</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+ --bg:#111114;--panel:#19171d;--panel2:#211d25;--plum:#34263d;
+ --violet:#75647e;--silver:#b9afbf;--ivory:#e9e4e8;
+ --muted:#a49aa8;--line:#39323e;--red:#874b55;--green:#577b69;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ivory);font-family:'Vazirmatn',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{background:#17151b;border-bottom:1px solid var(--line);padding:18px 25px}
+.header-inner{max-width:1250px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-weight:800;font-size:19px;letter-spacing:1px}
+.logo span{color:var(--silver)}
+.container{max-width:1250px;margin:35px auto;padding:0 22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+h1,h2,h3{margin-top:0}
+h1{font-size:25px}
+h2{font-size:19px}
+h3{font-size:16px}
+p{line-height:2}
+label{display:block;color:var(--silver);font-size:12px;margin:14px 0 7px}
+input,textarea,select{width:100%;background:#111114;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--ivory);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--violet)}
+textarea{min-height:130px;resize:vertical;line-height:2}
+.btn{border:1px solid var(--violet);background:var(--plum);color:white;padding:9px 15px;border-radius:8px;font-size:12px}
+.btn:hover{background:#493650}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:transparent;border-color:var(--line)}
+.btn.danger{background:#46252c;border-color:var(--red)}
+.btn.success{background:#233b30;border-color:var(--green)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
+.tab{padding:10px 17px;border-radius:8px;background:transparent;color:var(--silver);border:1px solid var(--line);font-size:12px}
+.tab.active{background:var(--plum);border-color:var(--violet);color:white}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:17px;margin:13px 0}
+.card h3{line-height:1.8}
+.meta{font-size:11px;color:var(--muted);line-height:2}
+.content-preview{font-size:13px;color:#c7beca;line-height:2;white-space:pre-wrap;max-height:120px;overflow:auto}
+.notice{padding:12px;border-radius:8px;background:#28222e;color:var(--silver);font-size:12px;line-height:2;margin:12px 0}
+.error{color:#e6a1a8}
+.success-text{color:#a7d2b9}
+.preview{display:none;width:260px;max-width:100%;max-height:180px;object-fit:cover;border-radius:9px;margin-top:12px}
+.article-image{width:110px;height:85px;object-fit:cover;border-radius:8px;float:left;margin:0 0 10px 15px}
+.empty{text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:15px}
+.stat strong{display:block;font-size:25px;color:var(--silver)}
+.stat span{font-size:11px;color:var(--muted)}
+.hidden{display:none!important}
+small{color:var(--silver)}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.header-inner{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="logo">ARTA'S <span>UNIVERSE</span> / ADMIN</div>
+  <div class="actions">
+   <a class="btn secondary" href="index.html">مشاهده سایت</a>
+   <button class="btn secondary" id="logoutButton" onclick="logout()">خروج</button>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+<section class="panel" id="loginPanel">
+ <h1>ورود مدیر</h1>
+ <p class="meta">برای دسترسی به پنل مدیریت وارد حساب کاربری مدیر شو.</p>
+ <label>ایمیل</label>
+ <input id="loginEmail" type="email" dir="ltr" placeholder="Email">
+ <label>رمز عبور</label>
+ <input id="loginPassword" type="password" dir="ltr" placeholder="Password">
+ <div class="actions">
+  <button class="btn" id="loginButton" onclick="login()">ورود به پنل</button>
+ </div>
+ <div id="loginMessage" class="notice hidden"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <h1>پنل مدیریت</h1>
+  <p class="meta">مدیریت محتوای ARTA'S UNIVERSE</p>
+  <div id="adminWelcome" class="notice"></div>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" onclick="showTab('articlesTab',this)">مدیریت مقاله‌ها</button>
+  <button class="tab" onclick="showTab('submissionsTab',this)">مقاله‌های کاربران</button>
+  <button class="tab" onclick="showTab('commentsTab',this)">مدیریت نظرات</button>
+ </div>
+
+ <section id="articlesTab">
+  <div class="panel">
+   <h2 id="articleFormTitle">ایجاد مقاله جدید</h2>
+   <input type="hidden" id="editArticleId">
+
+   <label>عنوان مقاله</label>
+   <input id="articleTitle" maxlength="160" placeholder="عنوان مقاله">
+
+   <div class="form-grid">
+    <div>
+     <label>دسته‌بندی</label>
+     <select id="articleCategory">
+      <option>کتاب</option><option>سینما</option><option>بازی</option>
+      <option>ورزش</option><option>موسیقی</option><option>یادداشت</option>
+     </select>
+    </div>
+    <div>
+     <label>وضعیت انتشار</label>
+     <select id="articlePublished">
+      <option value="true">منتشر شود</option>
+      <option value="false">پیش‌نویس</option>
+     </select>
+    </div>
+   </div>
+
+   <label>خلاصه مقاله</label>
+   <textarea id="articleExcerpt" style="min-height:85px" placeholder="خلاصه کوتاه مقاله"></textarea>
+
+   <label>متن مقاله</label>
+   <textarea id="articleContent" placeholder="متن کامل مقاله"></textarea>
+
+   <label>تصویر کاور از کامپیوتر</label>
+   <input type="file" id="articleImage" accept="image/*" onchange="previewImage(this,'articlePreview')">
+   <img id="articlePreview" class="preview" alt="پیش‌نمایش تصویر">
+   <p class="meta">حداکثر حجم تصویر: ۵ مگابایت. اگر هنگام ویرایش عکس جدید انتخاب نکنی، عکس قبلی حفظ می‌شود.</p>
+
+   <div class="actions">
+    <button class="btn" id="saveArticleButton" onclick="saveArticle()">ذخیره مقاله</button>
+    <button class="btn secondary" onclick="clearArticleForm()">پاک کردن فرم</button>
+   </div>
+   <div id="articleMessage" class="notice hidden"></div>
+  </div>
+
+  <div class="panel">
+   <div class="header-inner">
+    <h2>همه مقاله‌ها</h2>
+    <button class="btn secondary" onclick="loadArticles()">به‌روزرسانی</button>
+   </div>
+   <div id="articlesList"><div class="empty">در حال بارگذاری...</div></div>
+  </div>
+ </section>
+
+ <section id="submissionsTab" class="hidden">
+  <div class="panel">
+   <div class="header-inner">
+    <h2>مقاله‌های ارسالی کاربران</h2>
+    <button class="btn secondary" onclick="loadSubmissions()">به‌روزرسانی</button>
+   </div>
+   <div id="submissionsList"><div class="empty">در حال بارگذاری...</div></div>
+  </div>
+ </section>
+
+ <section id="commentsTab" class="hidden">
+  <div class="panel">
+   <div class="header-inner">
+    <h2>مدیریت نظرات</h2>
+    <button class="btn secondary" onclick="loadComments()">به‌روزرسانی</button>
+   </div>
+   <div class="stats">
+    <div class="stat"><strong id="pendingCount">۰</strong><span>در انتظار بررسی</span></div>
+    <div class="stat"><strong id="publishedCount">۰</strong><span>منتشرشده</span></div>
+    <div class="stat"><strong id="rejectedCount">۰</strong><span>ردشده</span></div>
+   </div>
+   <div class="tabs">
+    <button class="tab active" onclick="filterComments('pending',this)">در انتظار</button>
+    <button class="tab" onclick="filterComments('published',this)">منتشرشده</button>
+    <button class="tab" onclick="filterComments('rejected',this)">ردشده</button>
+    <button class="tab" onclick="filterComments('all',this)">همه</button>
+   </div>
+   <div id="commentsList"><div class="empty">در حال بارگذاری...</div></div>
+  </div>
+ </section>
+</section>
+
+</main>
+
+<script>
+const SUPABASE_URL='https://zfjgkefuctgjpaddaimj.supabase.co';
+const SUPABASE_KEY='sb_publishable_JGy2JSnixov8SpFbl_0Kww_u-lCA7WZ';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
+let allComments=[];
+let commentFilter='pending';
+let articleImageUrl=null;
+let submissionImageUrl=null;
+
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function showMessage(id,text,isError=false){
+ const el=$(id);
+ el.textContent=text;
+ el.classList.remove('hidden');
+ el.classList.toggle('error',isError);
+ el.classList.toggle('success-text',!isError);
+}
+function formatDate(value){
+ if(!value)return '';
+ return new Date(value).toLocaleDateString('fa-IR');
+}
+function showTab(id,button){
+ ['articlesTab','submissionsTab','commentsTab'].forEach(x=>$(x).classList.add('hidden'));
+ $(id).classList.remove('hidden');
+ document.querySelectorAll('.tabs .tab').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ if(id==='articlesTab')loadArticles();
+ if(id==='submissionsTab')loadSubmissions();
+ if(id==='commentsTab')loadComments();
+}
+function previewImage(input,target){
+ const file=input.files?.[0];
+ const img=$(target);
+ if(!file){img.style.display='none';return;}
+ if(!file.type.startsWith('image/')){alert('فایل باید تصویر باشد.');input.value='';return;}
+ if(file.size>5*1024*1024){alert('حجم تصویر نباید بیشتر از ۵ مگابایت باشد.');input.value='';return;}
+ img.src=URL.createObjectURL(file);
+ img.style.display='block';
+}
+async function uploadCover(file){
+ if(!file)return null;
+ if(!currentUser)throw new Error('ابتدا وارد حساب مدیر شو.');
+ if(!file.type.startsWith('image/'))throw new Error('فایل انتخاب‌شده تصویر نیست.');
+ if(file.size>5*1024*1024)throw new Error('حجم تصویر باید کمتر از ۵ مگابایت باشد.');
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path=`${currentUser.id}/${Date.now()}-${safeName}`;
+ const {error}=await db.storage.from('article-covers').upload(path,file,{cacheControl:'3600',upsert:false});
+ if(error)throw error;
+ const {data}=db.storage.from('article-covers').getPublicUrl(path);
+ return data.publicUrl;
+}
+async function checkAdmin(){
+ const {data,error}=await db.rpc('is_site_admin');
+ if(error)throw error;
+ return data===true;
+}
+async function login(){
+ const email=$('loginEmail').value.trim();
+ const password=$('loginPassword').value;
+ if(!email||!password){showMessage('loginMessage','ایمیل و رمز عبور را وارد کن.',true);return;}
+ $('loginButton').disabled=true;
+ $('loginButton').textContent='در حال ورود...';
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $('loginButton').disabled=false;
+ $('loginButton').textContent='ورود به پنل';
+ if(error){showMessage('loginMessage',error.message,true);return;}
+ currentUser=data.user;
+ await initializeAdmin();
+}
+async function initializeAdmin(){
+ try{
+  const isAdmin=await checkAdmin();
+  if(!isAdmin){
+   await db.auth.signOut();
+   currentUser=null;
+   showMessage('loginMessage','این حساب دسترسی مدیریت ندارد.',true);
+   return;
+  }
+  $('loginPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('adminWelcome').textContent='خوش آمدی. دسترسی مدیریت تأیید شد.';
+  await loadArticles();
+  await loadSubmissions();
+  await loadComments();
+ }catch(e){
+  showMessage('loginMessage','خطا در بررسی دسترسی: '+e.message,true);
+ }
+}
+async function restoreSession(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session)return;
+ currentUser=session.user;
+ await initializeAdmin();
+}
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ $('dashboard').classList.add('hidden');
+ $('loginPanel').classList.remove('hidden');
+}
+function clearArticleForm(){
+ $('editArticleId').value='';
+ $('articleTitle').value='';
+ $('articleCategory').value='کتاب';
+ $('articlePublished').value='true';
+ $('articleExcerpt').value='';
+ $('articleContent').value='';
+ $('articleImage').value='';
+ $('articlePreview').style.display='none';
+ $('articleFormTitle').textContent='ایجاد مقاله جدید';
+ $('saveArticleButton').textContent='ذخیره مقاله';
+ articleImageUrl=null;
+}
+async function saveArticle(){
+ const id=$('editArticleId').value;
+ const title=$('articleTitle').value.trim();
+ const category=$('articleCategory').value;
+ const excerpt=$('articleExcerpt').value.trim();
+ const content=$('articleContent').value.trim();
+ const isPublished=$('articlePublished').value==='true';
+ const file=$('articleImage').files?.[0]||null;
+ if(title.length<3){showMessage('articleMessage','عنوان مقاله خیلی کوتاه است.',true);return;}
+ if(content.length<10){showMessage('articleMessage','متن مقاله را وارد کن.',true);return;}
+ const button=$('saveArticleButton');
+ button.disabled=true;button.textContent='در حال ذخیره...';
+ try{
+  let imageUrl=articleImageUrl;
+  if(file)imageUrl=await uploadCover(file);
+  const payload={
+   title,category,excerpt,content,
+   cover_image_url:imageUrl,
+   is_published:isPublished,
+   updated_at:new Date().toISOString()
+  };
+  let result;
+  if(id){
+   result=await db.from('articles').update(payload).eq('id',id);
+  }else{
+   result=await db.from('articles').insert(payload);
+  }
+  if(result.error)throw result.error;
+  showMessage('articleMessage',id?'مقاله ویرایش شد.':'مقاله با موفقیت ایجاد شد.');
+  clearArticleForm();
+  await loadArticles();
+ }catch(e){
+  showMessage('articleMessage','خطا در ذخیره مقاله: '+e.message,true);
+ }finally{
+  button.disabled=false;button.textContent='ذخیره مقاله';
+ }
+}
+async function loadArticles(){
+ const box=$('articlesList');
+ box.innerHTML='<div class="empty">در حال دریافت مقاله‌ها...</div>';
+ const {data,error}=await db.from('articles').select('*').order('created_at',{ascending:false});
+ if(error){box.innerHTML=`<div class="empty">خطا: ${esc(error.message)}</div>`;return;}
+ if(!data?.length){box.innerHTML='<div class="empty">هنوز مقاله‌ای ثبت نشده است.</div>';return;}
+ box.innerHTML=data.map(a=>`
+  <div class="card">
+   ${a.cover_image_url?`<img class="article-image" src="${esc(a.cover_image_url)}" alt="">`:''}
+   <h3>${esc(a.title)}</h3>
+   <div class="meta">دسته: ${esc(a.category)} | ${a.is_published?'منتشرشده':'پیش‌نویس'} | ${formatDate(a.created_at)}</div>
+   <p class="content-preview">${esc(a.excerpt||'')}</p>
+   <div class="actions">
+    <button class="btn" onclick="editArticle(${Number(a.id)})">ویرایش</button>
+    <button class="btn secondary" onclick="togglePublish(${Number(a.id)},${!a.is_published})">${a.is_published?'تبدیل به پیش‌نویس':'انتشار'}</button>
+    <button class="btn danger" onclick="deleteArticle(${Number(a.id)})">حذف</button>
+   </div>
+   <div style="clear:both"></div>
+  </div>`).join('');
+}
+async function editArticle(id){
+ const {data,error}=await db.from('articles').select('*').eq('id',id).single();
+ if(error){alert(error.message);return;}
+ $('editArticleId').value=data.id;
+ $('articleTitle').value=data.title||'';
+ $('articleCategory').value=data.category||'کتاب';
+ $('articlePublished').value=String(!!data.is_published);
+ $('articleExcerpt').value=data.excerpt||'';
+ $('articleContent').value=data.content||'';
+ $('articleImage').value='';
+ articleImageUrl=data.cover_image_url||null;
+ if(articleImageUrl){
+  $('articlePreview').src=articleImageUrl;
+  $('articlePreview').style.display='block';
+ }else $('articlePreview').style.display='none';
+ $('articleFormTitle').textContent='ویرایش مقاله';
+ $('saveArticleButton').textContent='ذخیره تغییرات';
+ $('articlesTab').scrollIntoView({behavior:'smooth'});
+}
+async function togglePublish(id,status){
+ const {error}=await db.from('articles').update({is_published:status,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert(error.message);return;}
+ await loadArticles();
+}
+async function deleteArticle(id){
+ if(!confirm('از حذف این مقاله مطمئنی؟'))return;
+ const {error}=await db.from('articles').delete().eq('id',id);
+ if(error){alert(error.message);return;}
+ await loadArticles();
+}
+async function loadSubmissions(){
+ const box=$('submissionsList');
+ box.innerHTML='<div class="empty">در حال دریافت مقاله‌های کاربران...</div>';
+ const {data,error}=await db.from('article_submissions').select('*').order('created_at',{ascending:false});
+ if(error){box.innerHTML=`<div class="empty">خطا: ${esc(error.message)}</div>`;return;}
+ if(!data?.length){box.innerHTML='<div class="empty">هنوز مقاله‌ای ارسال نشده است.</div>';return;}
+ const userIds=[...new Set(data.map(x=>x.user_id).filter(Boolean))];
+ let profileMap={};
+ if(userIds.length){
+  const {data:profiles}=await db.from('profiles').select('user_id,username').in('user_id',userIds);
+  (profiles||[]).forEach(p=>profileMap[p.user_id]=p.username);
+ }
+ box.innerHTML=data.map(s=>{
+  const author=profileMap[s.user_id]||'کاربر';
+  const statusLabel=s.status==='pending'?'در انتظار بررسی':s.status==='approved'?'تأیید شده':'رد شده';
+  return `<div class="card">
+   ${s.cover_image_url?`<img class="article-image" src="${esc(s.cover_image_url)}" alt="">`:''}
+   <h3>${esc(s.title)}</h3>
+   <div class="meta">نویسنده: @${esc(author)} | دسته: ${esc(s.category)} | ${formatDate(s.created_at)} | وضعیت: ${statusLabel}</div>
+   <p class="content-preview">${esc(s.excerpt||'')}</p>
+   <details><summary style="cursor:pointer;color:var(--silver);font-size:12px">مشاهده متن کامل</summary>
+    <div class="content-preview" style="max-height:350px;margin-top:12px">${esc(s.content)}</div>
+   </details>
+   <div class="actions">
+    ${s.status==='pending'?`<button class="btn success" onclick="approveSubmission(${Number(s.id)})">تأیید و انتشار</button><button class="btn danger" onclick="rejectSubmission(${Number(s.id)})">رد مقاله</button>`:''}
+    <button class="btn danger" onclick="deleteSubmission(${Number(s.id)})">حذف</button>
+   </div>
+   <div style="clear:both"></div>
+  </div>`;
+ }).join('');
+}
+async function approveSubmission(id){
+ if(!confirm('این مقاله تأیید و در سایت منتشر شود؟'))return;
+ const {data:s,error}=await db.from('article_submissions').select('*').eq('id',id).single();
+ if(error){alert(error.message);return;}
+ if(s.status!=='pending'){alert('این مقاله قبلاً بررسی شده است.');return;}
+ const {data:article,error:insertError}=await db.from('articles').insert({
+  user_id:s.user_id,
+  title:s.title,
+  category:s.category,
+  excerpt:s.excerpt,
+  content:s.content,
+  cover_image_url:s.cover_image_url,
+  is_published:true
+ }).select().single();
+ if(insertError){alert('خطا در انتشار: '+insertError.message);return;}
+ const {error:updateError}=await db.from('article_submissions').update({
+  status:'approved',
+  published_article_id:article.id,
+  updated_at:new Date().toISOString()
+ }).eq('id',id);
+ if(updateError){alert('مقاله منتشر شد، اما وضعیت درخواست به‌روزرسانی نشد: '+updateError.message);return;}
+ alert('مقاله با موفقیت منتشر شد.');
+ await loadSubmissions();
+ await loadArticles();
+}
+async function rejectSubmission(id){
+ if(!confirm('این مقاله رد شود؟'))return;
+ const {error}=await db.from('article_submissions').update({
+  status:'rejected',updated_at:new Date().toISOString()
+ }).eq('id',id);
+ if(error){alert(error.message);return;}
+ await loadSubmissions();
+}
+async function deleteSubmission(id){
+ if(!confirm('این درخواست حذف شود؟'))return;
+ const {error}=await db.from('article_submissions').delete().eq('id',id);
+ if(error){alert(error.message);return;}
+ await loadSubmissions();
+}
+async function loadComments(){
+ const box=$('commentsList');
+ box.innerHTML='<div class="empty">در حال دریافت نظرات...</div>';
+ const {data,error}=await db.from('comments').select('*').order('created_at',{ascending:false});
+ if(error){box.innerHTML=`<div class="empty">خطا: ${esc(error.message)}</div>`;return;}
+ allComments=data||[];
+ $('pendingCount').textContent=allComments.filter(c=>c.status==='pending').length;
+ $('publishedCount').textContent=allComments.filter(c=>c.status==='published').length;
+ $('rejectedCount').textContent=allComments.filter(c=>c.status==='rejected').length;
+ renderComments();
+}
+function filterComments(status,button){
+ commentFilter=status;
+ document.querySelectorAll('#commentsTab .tabs .tab').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ renderComments();
+}
+async function renderComments(){
+ const box=$('commentsList');
+ let list=commentFilter==='all'?allComments:allComments.filter(c=>c.status===commentFilter);
+ if(!list.length){box.innerHTML='<div class="empty">نظری در این بخش وجود ندارد.</div>';return;}
+ const articleIds=[...new Set(list.map(c=>c.article_id))];
+ const {data:articles}=await db.from('articles').select('id,title').in('id',articleIds);
+ const titles={};
+ (articles||[]).forEach(a=>titles[a.id]=a.title);
+ box.innerHTML=list.map(c=>`
+  <div class="card">
+   <div class="meta">نویسنده: @${esc(c.author_name||'کاربر')} | مقاله: ${esc(titles[c.article_id]||'مقاله حذف‌شده')} | ${formatDate(c.created_at)}</div>
+   <p class="content-preview">${esc(c.content)}</p>
+   <div class="meta">وضعیت: ${esc(c.status)}</div>
+   <div class="actions">
+    ${c.status!=='published'?`<button class="btn success" onclick="updateComment(${Number(c.id)},'published')">انتشار نظر</button>`:''}
+    ${c.status!=='rejected'?`<button class="btn danger" onclick="updateComment(${Number(c.id)},'rejected')">رد نظر</button>`:''}
+    <button class="btn secondary" onclick="updateComment(${Number(c.id)},'pending')">بازگردانی به انتظار</button>
+    <button class="btn danger" onclick="deleteComment(${Number(c.id)})">حذف نظر</button>
+   </div>
+  </div>`).join('');
+}
+async function updateComment(id,status){
+ const {error}=await db.from('comments').update({status}).eq('id',id);
+ if(error){alert(error.message);return;}
+ await loadComments();
+}
+async function deleteComment(id){
+ if(!confirm('این نظر حذف شود؟'))return;
+ const {error}=await db.from('comments').delete().eq('id',id);
+ if(error){alert(error.message);return;}
+ await loadComments();
+}
+
+restoreSession();
+</script>
+</body>
+</html>
+```
