@@ -433,14 +433,14 @@ async function approveSubmission(id){
  if(error){alert(error.message);return;}
  if(s.status!=='pending'){alert('این مقاله قبلاً بررسی شده است.');return;}
  const {data:article,error:insertError}=await db.from('articles').insert({
-  user_id:s.user_id,
+  author_id:s.user_id,
   title:s.title,
-  category:s.category,
+  category:normalizeCategory(s.category),
   excerpt:s.excerpt,
   content:s.content,
   cover_image_url:s.cover_image_url,
   is_published:true
- }).select().single();
+}).select().single();
  if(insertError){alert('خطا در انتشار: '+insertError.message);return;}
  const {error:updateError}=await db.from('article_submissions').update({
   status:'approved',
