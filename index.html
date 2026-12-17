@@ -340,6 +340,20 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
  .logo-word{font-size:22px}.logo-mark{width:34px;height:34px}.logo-text .brandtag{font-size:10px;margin-top:4px}
  .members{grid-template-columns:1fr 1fr}.member-card{padding:14px}
 }
+
+/* ---------- current activity ---------- */
+.status-panel{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(135deg,rgba(138,92,201,.10),rgba(216,189,138,.045))}
+.status-label{font-size:11px;letter-spacing:.12em;color:var(--ember);direction:ltr;text-align:right}
+.status-chip{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:7px 12px;border:1px solid rgba(205,184,238,.2);border-radius:999px;background:rgba(205,184,238,.07);font-size:13px;color:var(--ivory)}
+.member-status{display:block;color:var(--ember);font-size:12px;margin-top:8px}
+.article-text{white-space:normal;overflow-wrap:anywhere}
+.article-text p{margin:0 0 1.25em}
+.article-text p:last-child{margin-bottom:0}
+.article-detail .article-summary{padding:18px 20px;background:var(--panel2);border:1px solid var(--line);border-inline-start:3px solid var(--ember);border-radius:var(--r-sm);margin:22px 0;color:var(--silver);line-height:2.1}
+.article-detail .cover{display:block;width:100%;max-height:480px;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-md);margin:28px 0}
+.article-text{padding:24px;background:rgba(21,11,32,.72);border:1px solid var(--line);border-radius:var(--r-md);font-size:17px;line-height:2.35;color:#e6ddf2}
+@media(max-width:600px){.article-text{padding:17px;font-size:15.5px}}
+
 </style>
 </head>
 
@@ -386,11 +400,13 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
  <div class="section-head reveal"><div><div class="kicker">EXPLORE THE UNIVERSE</div><h2>جهان‌های ما</h2></div><div class="section-desc">هر علاقه‌ای یه دنیای جدیده واسه کشف کردن.</div></div>
  <div class="category-grid">
   <article class="category-card reveal" onclick="filterCategory('Gaming')"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" alt="Gaming"><div class="category-info"><small>01 / GAMING</small><h3>دنیای بازی</h3><span>بازی، تکنولوژی و تجربه‌های دیجیتال</span></div></article>
-  <article class="category-card reveal" onclick="filterCategory('Gym & Fitness')"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="Fitness"><div class="category-info"><small>02 / GYM & FITNESS</small><h3>بدنسازی و فیتنس</h3><span>تمرین، قدرت و دنیای مستر المپیا</span></div></article>
-  <article class="category-card reveal" onclick="filterCategory('Sport')"><img src="https://images.unsplash.com/photo-1504707748692-419802cf939d?auto=format&fit=crop&w=900&q=85" alt="Sport"><div class="category-info"><small>03 / SPORT</small><h3>دنیای ورزش</h3><span>فرمول یک، فوتبال و بسکتبال</span></div></article>
-  <article class="category-card reveal" onclick="filterCategory('Books')"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85" alt="Books"><div class="category-info"><small>04 / BOOKS</small><h3>کتاب و ادبیات</h3><span>کتابای ماندگار و نویسنده‌های بزرگ</span></div></article>
-  <article class="category-card reveal" onclick="filterCategory('Music')"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="Music"><div class="category-info"><small>05 / MUSIC</small><h3>موسیقی</h3><span>خواننده‌ها، آلبوم‌ها و آهنگ‌های ماندگار</span></div></article>
-  <article class="category-card reveal" onclick="filterCategory('Cinema')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=85" alt="Cinema"><div class="category-info"><small>06 / CINEMA</small><h3>سینما</h3><span>فیلم‌ها، نقدها و دنیای مارول</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Gym & Fitness')"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="Fitness"><div class="category-info"><small>02 / GYM & FITNESS</small><h3>بدنسازی و فیتنس</h3><span>تمرین، تندرستی و پیشرفت</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Sport')"><img src="https://images.unsplash.com/photo-1504707748692-419802cf939d?auto=format&fit=crop&w=900&q=85" alt="Sport"><div class="category-info"><small>03 / SPORT</small><h3>دنیای ورزش</h3><span>هیجان، رقابت و حرکت</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Books')"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85" alt="Books"><div class="category-info"><small>04 / BOOKS</small><h3>کتاب و ادبیات</h3><span>داستان، اندیشه و ادبیات</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Music')"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="Music"><div class="category-info"><small>05 / MUSIC</small><h3>موسیقی</h3><span>صدا، ریتم و احساس</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Cinema')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=85" alt="Cinema"><div class="category-info"><small>06 / CINEMA</small><h3>سینما</h3><span>روایت، تصویر و هنر</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Technology')"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Technology"><div class="category-info"><small>07 / TECHNOLOGY</small><h3>تکنولوژی و عصر دیجیتال</h3><span>فناوری، نوآوری و دنیای دیجیتال</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Psychology')"><img src="https://images.unsplash.com/photo-1499750320107-5fef28a66643?auto=format&fit=crop&w=900&q=85" alt="Psychology"><div class="category-info"><small>08 / PSYCHOLOGY</small><h3>روان‌شناسی و توسعه فردی</h3><span>شناخت ذهن، رشد و خودشناسی</span></div></article>
  </div>
 </section>
 
@@ -413,6 +429,8 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <button onclick="filterCategory('Books',this)">کتاب</button>
   <button onclick="filterCategory('Music',this)">موسیقی</button>
   <button onclick="filterCategory('Cinema',this)">سینما</button>
+  <button onclick="filterCategory('Technology',this)">تکنولوژی و عصر دیجیتال</button>
+  <button onclick="filterCategory('Psychology',this)">روان‌شناسی</button>
  </div>
  <div class="article-grid" id="articleGrid"><p class="notice">دارم نوشته‌ها رو میارم...</p></div>
 </section>
@@ -432,7 +450,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <form id="submissionForm" onsubmit="submitArticle(event)">
    <div class="form-grid">
     <div class="field"><label>عنوان</label><input id="submissionTitle" required maxlength="180"></div>
-    <div class="field"><label>دسته‌بندی</label><select id="submissionCategory" required><option value="Gaming">Gaming</option><option value="Gym & Fitness">Gym & Fitness</option><option value="Sport">Sport</option><option value="Books">Books</option><option value="Music">Music</option><option value="Cinema">Cinema</option></select></div>
+    <div class="field"><label>دسته‌بندی</label><select id="submissionCategory" required><option value="Gaming">گیمینگ</option><option value="Gym & Fitness">بدنسازی و فیتنس</option><option value="Sport">ورزش</option><option value="Books">کتاب و ادبیات</option><option value="Music">موسیقی</option><option value="Cinema">سینما</option><option value="Technology">تکنولوژی و عصر دیجیتال</option><option value="Psychology">روان‌شناسی و توسعه فردی</option></select></div>
     <div class="field" style="grid-column:1/-1"><label>عکس کاور</label><input id="submissionImage" type="file" accept="image/*"><img id="submissionPreview" class="preview" alt="Preview"></div>
     <div class="field" style="grid-column:1/-1"><label>یه خلاصه</label><textarea id="submissionExcerpt" required maxlength="500"></textarea></div>
     <div class="field" style="grid-column:1/-1"><label>متن کامل</label><textarea id="submissionContent" required></textarea></div>
@@ -490,6 +508,20 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
    <div class="field"><label>نام نمایشی</label><input id="profileDisplayName" maxlength="60"></div>
    <div class="field" style="grid-column:1/-1"><label>درباره من</label><textarea id="profileBio" maxlength="500" placeholder="خودت رو تو چند جمله معرفی کن..."></textarea></div>
    <div class="field" style="grid-column:1/-1">
+    <div class="status-panel">
+     <div class="status-label">CURRENTLY INTO</div>
+     <h3 style="margin:5px 0 12px">الان مشغول چی هستی؟</h3>
+     <div class="form-grid">
+      <div class="field"><label for="activityType">نوع فعالیت</label><select id="activityType"><option value="game">🎮 در حال بازی</option><option value="book">📚 در حال مطالعه</option><option value="watch">🎬 در حال تماشا</option><option value="sport">🏃 در حال ورزش</option><option value="music">🎧 در حال گوش دادن به موسیقی</option><option value="work">💻 مشغول کار یا یادگیری</option><option value="other">✨ فعالیت دیگر</option></select></div>
+      <div class="field"><label for="activityTitle">اسم فعالیت</label><input id="activityTitle" maxlength="100" placeholder="مثلاً اسم بازی، کتاب یا فعالیت"></div>
+     </div>
+     <div class="notice">این وضعیت بعد از ۲۴ ساعت خودکار منقضی می‌شه و در پروفایل عمومی نمایش داده می‌شه.</div>
+     <button class="btn" type="button" id="saveActivityButton" onclick="saveCurrentActivity()">ثبت وضعیت فعلی</button>
+     <button class="btn" type="button" id="clearActivityButton" onclick="clearCurrentActivity()">پاک کردن وضعیت</button>
+     <div id="activityMessage" class="message"></div>
+    </div>
+   </div>
+   <div class="field" style="grid-column:1/-1">
     <label>عکس پروفایل</label>
     <div class="upload-box">
      <input id="avatarFile" type="file" accept="image/*">
@@ -511,6 +543,8 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
     <option value="Cinema">فیلم و سریال</option>
     <option value="Music">موسیقی و هنرمندان</option>
     <option value="Fitness">فیتنس و تمرین</option>
+    <option value="Technology">تکنولوژی و ابزارهای دیجیتال</option>
+    <option value="Psychology">روان‌شناسی و توسعه فردی</option>
    </select>
   </div>
   <div class="notice">پیشنهادای آماده — رو هرکدوم بزنی انتخاب می‌شه:</div>
@@ -547,7 +581,8 @@ document.documentElement.classList.add("js");
 observeReveal();
 
 const OWNER_USERNAME="iamarta"; /* یوزرنیم خودت تو سایت؛ نوشته‌های بقیه با این تشخیص داده می‌شن */
-let ownerId=null,members=[],profilesById={};
+let ownerId=null,members=[],profilesById={},statusesById={};
+const activityLabels={game:"🎮 در حال بازی",book:"📚 در حال مطالعه",watch:"🎬 در حال تماشا",sport:"🏃 در حال ورزش",music:"🎧 در حال گوش دادن به موسیقی",work:"💻 مشغول کار یا یادگیری",other:"✨ فعالیت دیگر"};
 const SUPABASE_URL="https://zfjgkefuctgjpaddaimj.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmamdrZWZ1Y3RnanBhZGRhaW1qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDE1MTEsImV4cCI6MjExMzAxNzUxMX0.31JZJJBx4p-HpWYzvd5iGi4q6Hw52tAoy1YAf803d64";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -558,7 +593,8 @@ let pendingAvatarFile=null;
 
 const categoryNames={
  Gaming:"گیمینگ","Gym & Fitness":"بدنسازی و فیتنس",
- Sport:"ورزش",Books:"کتاب",Music:"موسیقی",Cinema:"سینما",Fitness:"فیتنس"
+ Sport:"ورزش",Books:"کتاب و ادبیات",Music:"موسیقی",Cinema:"سینما",Fitness:"فیتنس",
+ Technology:"تکنولوژی و عصر دیجیتال",Psychology:"روان‌شناسی و توسعه فردی"
 };
 
 const interestNames={
@@ -567,7 +603,9 @@ const interestNames={
  Sport:"ورزش‌های موردعلاقه",
  Cinema:"فیلم و سریال",
  Music:"موسیقی و هنرمندان",
- Fitness:"فیتنس و تمرین"
+ Fitness:"فیتنس و تمرین",
+ Technology:"تکنولوژی و دنیای دیجیتال",
+ Psychology:"روان‌شناسی و توسعه فردی"
 };
 
 const suggestions={
@@ -576,7 +614,9 @@ const suggestions={
  Sport:["Formula 1","Football","Basketball","Tennis","Boxing"],
  Cinema:["The Dark Knight","Interstellar","Avengers: Doomsday","The Walking Dead","Inception"],
  Music:["Michael Jackson","The Weeknd","NF","Eminem","Queen"],
- Fitness:["Bodybuilding","Powerlifting","Calisthenics","Running","Weight Training"]
+ Fitness:["Bodybuilding","Powerlifting","Calisthenics","Running","Weight Training"],
+ Technology:["هوش مصنوعی","برنامه‌نویسی","گجت‌ها","امنیت دیجیتال","نوآوری"],
+ Psychology:["خودشناسی","عادت‌سازی","هوش هیجانی","روابط انسانی","ذهن‌آگاهی"]
 };
 
 function escapeHTML(value=""){
@@ -718,11 +758,49 @@ async function logout(){
  updateAccountUI();goHome();
 }
 
+async function getActiveStatus(userId){
+ const {data,error}=await db.from("member_status").select("activity_type,activity_title,expires_at,updated_at").eq("user_id",userId).gt("expires_at",new Date().toISOString()).maybeSingle();
+ if(error){console.warn("Status lookup:",error.message);return null;}
+ return data||null;
+}
+function statusMarkup(status){
+ if(!status)return "";
+ const label=activityLabels[status.activity_type]||"✨ مشغول";
+ return `<div class="status-chip">${escapeHTML(label)}: <strong>${escapeHTML(status.activity_title)}</strong></div>`;
+}
+async function saveCurrentActivity(){
+ if(!currentUser)return openAuth();
+ const type=document.getElementById("activityType").value;
+ const title=document.getElementById("activityTitle").value.trim();
+ if(!title){showMessage("activityMessage","اسم فعالیت رو بنویس.",true);return;}
+ const button=document.getElementById("saveActivityButton");button.disabled=true;
+ try{
+  const now=new Date();
+  const payload={user_id:currentUser.id,activity_type:type,activity_title:title,updated_at:now.toISOString(),expires_at:new Date(now.getTime()+24*60*60*1000).toISOString()};
+  const {error}=await db.from("member_status").upsert(payload,{onConflict:"user_id"});
+  if(error)throw error;
+  showMessage("activityMessage","وضعیتت ثبت شد و تا ۲۴ ساعت نمایش داده می‌شه.");
+  await loadMembers();
+ }catch(error){showMessage("activityMessage","ثبت وضعیت انجام نشد: "+error.message,true);}
+ finally{button.disabled=false;}
+}
+async function clearCurrentActivity(){
+ if(!currentUser)return;
+ const {error}=await db.from("member_status").delete().eq("user_id",currentUser.id);
+ if(error){showMessage("activityMessage","پاک کردن وضعیت انجام نشد: "+error.message,true);return;}
+ document.getElementById("activityTitle").value="";
+ showMessage("activityMessage","وضعیت فعلی پاک شد.");
+ await loadMembers();
+}
+
 function showProfile(){
  if(!currentUser)return openAuth();
  document.getElementById("profileUsername").value=username();
  document.getElementById("profileDisplayName").value=currentProfile?.display_name||"";
  document.getElementById("profileBio").value=currentProfile?.bio||"";
+ document.getElementById("activityTitle").value="";
+ showMessage("activityMessage","");
+ getActiveStatus(currentUser.id).then(status=>{if(status){document.getElementById("activityType").value=status.activity_type;document.getElementById("activityTitle").value=status.activity_title;}});
  document.getElementById("avatarFile").value="";
  pendingAvatarFile=null;
  const preview=document.getElementById("avatarPreview");
@@ -1142,11 +1220,12 @@ async function openPublicProfile(uname) {
   return;
  }
 
- renderPublicProfile(data, result.data || []);
+ const status=await getActiveStatus(data.user_id);
+ renderPublicProfile(data, result.data || [], status);
 }
 
 
-function renderPublicProfile(profile, interests) {
+function renderPublicProfile(profile, interests, status=null) {
  const name = profile.display_name || profile.username || "کاربر";
 
  const avatar = profile.avatar_url
@@ -1183,6 +1262,7 @@ function renderPublicProfile(profile, interests) {
     <h2 class="profile-name">${escapeHTML(name)}</h2>
     <div class="profile-username">@${escapeHTML(profile.username || "user")}</div>
     <div class="profile-bio">${escapeHTML(profile.bio || "هنوز درباره‌ی خودش چیزی ننوشته.")}</div>
+    ${statusMarkup(status)}
    </div>
   </div>
   <div class="section-head"><div><div class="kicker">A PERSONAL WORLD</div><h2>دنیای علایق</h2></div></div>
@@ -1294,6 +1374,12 @@ async function loadMembers(){
  if(error||!data){grid.innerHTML='<p class="notice">نشد آدمای این دنیا رو بیارم.</p>';return;}
  data.forEach(p=>{profilesById[p.user_id]=p;});
  members=data.filter(p=>p.user_id!==ownerId).slice(0,12);
+ statusesById={};
+ if(members.length){
+  const ids=members.map(p=>p.user_id);
+  const {data:statuses,error:statusError}=await db.from("member_status").select("user_id,activity_type,activity_title,expires_at").in("user_id",ids).gt("expires_at",new Date().toISOString());
+  if(!statusError)(statuses||[]).forEach(st=>{statusesById[st.user_id]=st;});
+ }
  renderMembers();
 }
 
@@ -1305,7 +1391,7 @@ function renderMembers(){
  grid.innerHTML=members.map((p,i)=>{
   const name=p.display_name||p.username||"کاربر";
   const av=p.avatar_url?`<img class="member-avatar" src="${escapeHTML(p.avatar_url)}" alt="" loading="lazy" decoding="async">`:'<span class="member-avatar">◎</span>';
-  return `<button class="member-card reveal" type="button" style="--d:${(i%4)*60}ms" data-u="${escapeHTML(p.username||"")}" onclick="openPublicProfile(this.dataset.u)">${av}<span class="member-name">${escapeHTML(name)}</span><span class="member-user">@${escapeHTML(p.username||"")}</span><span class="member-bio">${escapeHTML(p.bio||"هنوز چیزی درباره‌ی خودش ننوشته.")}</span></button>`;
+  return `<button class="member-card reveal" type="button" style="--d:${(i%4)*60}ms" data-u="${escapeHTML(p.username||"")}" onclick="openPublicProfile(this.dataset.u)">${av}<span class="member-name">${escapeHTML(name)}</span><span class="member-user">@${escapeHTML(p.username||"")}</span><span class="member-bio">${escapeHTML(p.bio||"هنوز چیزی درباره‌ی خودش ننوشته.")}</span>${statusesById[p.user_id]?`<span class="member-status">${escapeHTML(activityLabels[statusesById[p.user_id].activity_type]||"✨ مشغول")}: ${escapeHTML(statusesById[p.user_id].activity_title)}</span>`:""}</button>`;
  }).join("");
  observeReveal(grid);
 }
@@ -1347,9 +1433,9 @@ async function openArticle(id){
  document.getElementById("articleContent").innerHTML=`
   <div class="tag">${escapeHTML(categoryNames[article.category]||article.category||"ARTICLE")}</div>
   <h1>${escapeHTML(article.title)}</h1>
-  <p class="section-desc">${escapeHTML(article.excerpt||"")}</p>
+  <div class="article-summary">${escapeHTML(article.excerpt||"")}</div>
   ${article.cover_image_url?`<img class="cover" src="${escapeHTML(article.cover_image_url)}" alt="">`:""}
-  <div class="article-text">${escapeHTML(article.content||"")}</div>`;
+  <div class="article-text">${(article.content||"").split(/\n\s*\n/).map(part=>part.trim()).filter(Boolean).map(part=>`<p>${escapeHTML(part).replace(/\n/g,"<br>")}</p>`).join("")}</div>`;
  await loadComments(article.id);
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1363,14 +1449,22 @@ function goHome(){
 async function loadComments(articleId){
  const list=document.getElementById("commentsList");
  list.innerHTML='<p class="notice">دارم نظرا رو میارم...</p>';
- const {data,error}=await db.from("comments").select("author_name,content,created_at").eq("article_id",articleId).eq("status","published").order("created_at",{ascending:true});
+ const {data,error}=await db.from("comments").select("user_id,author_name,content,created_at").eq("article_id",articleId).eq("status","published").order("created_at",{ascending:true});
  if(error){list.innerHTML='<p class="notice">نشد نظرا رو بیارم.</p>';return;}
  if(!data?.length){list.innerHTML='<p class="notice">هنوز کسی نظری نذاشته. اولیش تو باش!</p>';return;}
- list.innerHTML=data.map(c=>`
-  <div class="comment">
-   <strong class="profile-link" data-u="${escapeHTML(c.author_name||"")}" onclick="openPublicProfile(this.dataset.u)">@${escapeHTML(c.author_name||"کاربر")}</strong>
-   <p>${escapeHTML(c.content)}</p>
-  </div>`).join("");
+ const ids=[...new Set(data.map(c=>c.user_id).filter(Boolean))];
+ let commentProfiles={};
+ if(ids.length){
+  const {data:people}=await db.from("profiles").select("user_id,username,display_name,avatar_url").in("user_id",ids);
+  (people||[]).forEach(person=>{commentProfiles[person.user_id]=person;});
+ }
+ list.innerHTML=data.map(c=>{
+  const person=commentProfiles[c.user_id];
+  const uname=person?.username||c.author_name||"کاربر";
+  const author=person?.display_name||uname;
+  const avatar=person?.avatar_url?`<img src="${escapeHTML(person.avatar_url)}" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:50%;display:inline-block;vertical-align:middle;margin-left:8px">`:'<span style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel2);margin-left:8px">◎</span>';
+  return `<div class="comment"><strong class="profile-link" data-u="${escapeHTML(uname)}" onclick="openPublicProfile(this.dataset.u)">${avatar}${escapeHTML(author)} <small style="color:var(--muted);font-weight:400;direction:ltr;display:inline-block">@${escapeHTML(uname)}</small></strong><p>${escapeHTML(c.content)}</p></div>`;
+ }).join("");
 }
 
 async function sendComment(event){
