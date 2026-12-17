@@ -1390,7 +1390,7 @@ function renderArticles(){
  const grid=document.getElementById("articleGrid");
  const query=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
  const filtered=articles.filter(a=>{
-  if(isOthers(a))return false;
+  // نمایش همه مقاله‌های منتشرشده در دسته‌بندی‌ها؛ مقاله‌های دیگران در بخش جداگانه هم باقی می‌مانند.
   const matchesCategory=selectedCategory==="all"||normalizeCategory(a.category)===selectedCategory;
   const text=(a.title+" "+(a.excerpt||"")+" "+(a.content||"")).toLowerCase();
   return matchesCategory&&text.includes(query);
