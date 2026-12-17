@@ -116,8 +116,16 @@ small{color:var(--silver)}
     <div>
      <label>دسته‌بندی</label>
      <select id="articleCategory">
-      <option>کتاب</option><option>سینما</option><option>بازی</option>
-      <option>ورزش</option><option>موسیقی</option><option>یادداشت</option>
+      <option value="Gaming">گیمینگ</option>
+      <option value="Gym & Fitness">بدنسازی و فیتنس</option>
+      <option value="Sport">ورزش</option>
+      <option value="Books">کتاب و ادبیات</option>
+      <option value="Music">موسیقی</option>
+      <option value="Cinema">سینما</option>
+      <option value="Anime & Animation">انیمه و انیمیشن</option>
+      <option value="Technology">تکنولوژی و عصر دیجیتال</option>
+      <option value="Psychology">روان‌شناسی و توسعه فردی</option>
+      <option value="Notes">یادداشت</option>
      </select>
     </div>
     <div>
@@ -296,10 +304,25 @@ async function logout(){
  $('dashboard').classList.add('hidden');
  $('loginPanel').classList.remove('hidden');
 }
+// Normalize category labels defensively; keep this helper in the same script scope.
+function normalizeCategory(value){
+ const raw=String(value??'').trim().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ');
+ const aliases={
+  'کتاب':'Books','کتاب و ادبیات':'Books','books':'Books',
+  'سینما':'Cinema','cinema':'Cinema','بازی':'Gaming','گیمینگ':'Gaming','gaming':'Gaming',
+  'ورزش':'Sport','sport':'Sport','موسیقی':'Music','music':'Music','یادداشت':'Notes','notes':'Notes',
+  'بدنسازی':'Gym & Fitness','بدنسازی و فیتنس':'Gym & Fitness','gym & fitness':'Gym & Fitness',
+  'انیمه و انیمیشن':'Anime & Animation','anime & animation':'Anime & Animation',
+  'تکنولوژی و عصر دیجیتال':'Technology','technology':'Technology',
+  'روان‌شناسی':'Psychology','روان‌شناسی و توسعه فردی':'Psychology','psychology':'Psychology'
+ };
+ return aliases[raw]||aliases[raw.toLowerCase()]||raw||'Books';
+}
+
 function clearArticleForm(){
  $('editArticleId').value='';
  $('articleTitle').value='';
- $('articleCategory').value='کتاب';
+ $('articleCategory').value='Books';
  $('articlePublished').value='true';
  $('articleExcerpt').value='';
  $('articleContent').value='';
@@ -328,6 +351,9 @@ async function saveArticle(){
    title,category,excerpt,content,
    cover_image_url:imageUrl,
    is_published:isPublished,
+   review_status:'approved',
+   author_id:currentUser?.id||null,
+   user_id:currentUser?.id||null,
    updated_at:new Date().toISOString()
   };
   let result;
@@ -343,7 +369,7 @@ async function saveArticle(){
  }catch(e){
   showMessage('articleMessage','خطا در ذخیره مقاله: '+e.message,true);
  }finally{
-  button.disabled=false;button.textContent='ذخیره مقاله';
+  button.disabled=false;button.textContent=$('editArticleId').value?'ذخیره تغییرات':'ذخیره مقاله';
  }
 }
 async function loadArticles(){
@@ -371,7 +397,7 @@ async function editArticle(id){
  if(error){alert(error.message);return;}
  $('editArticleId').value=data.id;
  $('articleTitle').value=data.title||'';
- $('articleCategory').value=data.category||'کتاب';
+ $('articleCategory').value=normalizeCategory(data.category);
  $('articlePublished').value=String(!!data.is_published);
  $('articleExcerpt').value=data.excerpt||'';
  $('articleContent').value=data.content||'';
@@ -428,30 +454,36 @@ async function loadSubmissions(){
  }).join('');
 }
 async function approveSubmission(id){
+ if(!currentUser){alert('نشست مدیر منقضی شده است؛ دوباره وارد شو.');return;}
  if(!confirm('این مقاله تأیید و در سایت منتشر شود؟'))return;
- const {data:s,error}=await db.from('article_submissions').select('*').eq('id',id).single();
- if(error){alert(error.message);return;}
- if(s.status!=='pending'){alert('این مقاله قبلاً بررسی شده است.');return;}
- const {data:article,error:insertError}=await db.from('articles').insert({
-  author_id:s.user_id,
-  title:s.title,
-  category:normalizeCategory(s.category),
-  excerpt:s.excerpt,
-  content:s.content,
-  cover_image_url:s.cover_image_url,
-  is_published:true
-}).select().single();
- if(insertError){alert('خطا در انتشار: '+insertError.message);return;}
- const {error:updateError}=await db.from('article_submissions').update({
-  status:'approved',
-  published_article_id:article.id,
-  updated_at:new Date().toISOString()
- }).eq('id',id);
- if(updateError){alert('مقاله منتشر شد، اما وضعیت درخواست به‌روزرسانی نشد: '+updateError.message);return;}
- alert('مقاله با موفقیت منتشر شد.');
- await loadSubmissions();
- await loadArticles();
+ try{
+  const {data:s,error}=await db.from('article_submissions').select('*').eq('id',id).single();
+  if(error)throw new Error('خطا در دریافت مقاله ارسالی: '+error.message);
+  if(!s)throw new Error('مقاله ارسالی پیدا نشد.');
+  if(s.status==='approved'){alert('این مقاله قبلاً تأیید شده است.');await loadSubmissions();return;}
+  if(s.status!=='pending')throw new Error('این مقاله در وضعیت انتظار بررسی نیست.');
+  if(!s.user_id)throw new Error('شناسه نویسنده (user_id) در درخواست ثبت نشده است.');
+
+  const {data:article,error:insertError}=await db.from('articles').insert({
+   author_id:s.user_id,user_id:s.user_id,
+   title:s.title,category:normalizeCategory(s.category),
+   excerpt:s.excerpt||null,content:s.content,cover_image_url:s.cover_image_url||null,
+   is_published:true,review_status:'approved',updated_at:new Date().toISOString()
+  }).select('id').single();
+  if(insertError)throw new Error('خطا در انتشار: '+insertError.message);
+
+  const {error:updateError}=await db.from('article_submissions').update({
+   status:'approved',published_article_id:article.id,updated_at:new Date().toISOString()
+  }).eq('id',id).eq('status','pending');
+  if(updateError){
+   alert('مقاله منتشر شد (شناسه مقاله: '+article.id+') اما وضعیت درخواست به‌روزرسانی نشد: '+updateError.message+'\nقبل از تلاش دوباره، وجود مقاله را بررسی کن تا تکراری منتشر نشود.');
+   await loadArticles();await loadSubmissions();return;
+  }
+  alert('مقاله با موفقیت تأیید و منتشر شد.');
+  await loadSubmissions();await loadArticles();
+ }catch(e){console.error('approveSubmission failed:',e);alert(e.message||'خطای نامشخص هنگام تأیید مقاله.');}
 }
+
 async function rejectSubmission(id){
  if(!confirm('این مقاله رد شود؟'))return;
  const {error}=await db.from('article_submissions').update({
@@ -516,7 +548,7 @@ async function deleteComment(id){
  await loadComments();
 }
 
-restoreSession();
+restoreSession().catch(e=>{console.error("Session restore failed:",e);showMessage("loginMessage","خطا در بازیابی نشست: "+(e.message||e),true);});
 </script>
 </body>
 </html>
