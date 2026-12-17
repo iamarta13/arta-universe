@@ -529,7 +529,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
      <input id="avatarFile" type="file" accept="image/*">
      <img id="avatarPreview" class="preview" alt="پیش‌نمایش عکس پروفایل">
      <button class="btn" type="button" id="removeAvatarButton" onclick="removeAvatar()" style="display:none;margin-top:10px">حذف عکس پروفایل ×</button>
-     <div class="notice">JPG، PNG یا WEBP؛ حداکثر ۵۰۰ کیلوبایت. هر حساب در مجموع فقط ۳ بار امکان آپلود عکس پروفایل دارد؛ حتی با حذف عکس، سهمیه برنمی‌گردد.</div>
+     <div class="notice">JPG، PNG یا WEBP؛ حداکثر ۵۰۰ کیلوبایت.</div>
     </div>
    </div>
   </div>
@@ -555,7 +555,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <div class="form-grid">
    <div class="field"><label>عنوان علاقه</label><input id="interestTitle" maxlength="100" placeholder="اسم کتاب، بازی، فیلم یا هنرمند"></div>
    <div class="field"><label>توضیح کوتاه</label><input id="interestDescription" maxlength="300" placeholder="چرا دوسش داری؟"></div>
-   <div class="field" style="grid-column:1/-1"><label>عکس</label><input id="interestImage" type="file" accept="image/*"><img id="interestPreview" class="preview" alt="پیش‌نمایش علاقه"><div class="notice">حداکثر ۲۰ عکس برای هر حساب به‌صورت هم‌زمان؛ حجم هر عکس حداکثر ۱ مگابایت. با حذف عکس یا خود علاقه، یک جای خالی آزاد می‌شود.</div></div>
+   <div class="field" style="grid-column:1/-1"><label>عکس</label><input id="interestImage" type="file" accept="image/*"><img id="interestPreview" class="preview" alt="پیش‌نمایش علاقه"><div class="notice">حداکثر ۵ عکس برای هر حساب به‌صورت هم‌زمان؛ حجم هر عکس حداکثر ۱ مگابایت. با حذف عکس یا خود علاقه، یک جای خالی آزاد می‌شود.</div></div>
   </div>
   <button class="btn" type="button" id="addInterestButton" onclick="addInterest()">+ افزودن علاقه</button>
   <div id="interestEditorList" class="interest-grid" style="margin-top:20px"></div>
@@ -928,12 +928,8 @@ async function uploadImage(bucket, file) {
  if (error) {
   const message = error.message || "";
 
-  if (message.includes("AVATAR_UPLOAD_LIMIT_REACHED")) {
-   throw new Error("سهمیه ۳ بار آپلود عکس پروفایلت رو کامل استفاده کردی.");
-  }
-
   if (message.includes("INTEREST_IMAGE_LIMIT_REACHED")) {
-   throw new Error("حداکثر ۲۰ عکس برای علایقت می‌تونی داشته باشی.");
+   throw new Error("حداکثر ۵ عکس برای علایقت می‌تونی داشته باشی.");
   }
 
   throw error;
@@ -1068,8 +1064,8 @@ async function addInterest() {
   return;
  }
 
- if (file && editingInterests.filter(item => !!item.image_url).length >= 20) {
-  showMessage("profileMessage", "حداکثر ۲۰ عکس برای علایقت می‌تونی داشته باشی.", true);
+ if (file && editingInterests.filter(item => !!item.image_url).length >= 5) {
+  showMessage("profileMessage", "حداکثر ۵ عکس برای علایقت می‌تونی داشته باشی.", true);
   return;
  }
 
@@ -1118,7 +1114,7 @@ async function addInterest() {
 }
 
 
-/* ذخیره پروفایل با سقف سه آپلود عکس */
+/* ذخیره پروفایل */
 async function saveProfile(event) {
  event.preventDefault();
  if (!currentUser) return;
