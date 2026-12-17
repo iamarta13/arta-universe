@@ -451,6 +451,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <button onclick="filterCategory('Anime & Animation',this)">انیمه و انیمیشن</button>
   <button onclick="filterCategory('Technology',this)">تکنولوژی و عصر دیجیتال</button>
   <button onclick="filterCategory('Psychology',this)">روان‌شناسی</button>
+  <button onclick="filterCategory('Notes',this)">یادداشت</button>
  </div>
  <div class="article-grid" id="articleGrid"><p class="notice">دارم نوشته‌ها رو میارم...</p></div>
 </section>
@@ -470,7 +471,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <form id="submissionForm" onsubmit="submitArticle(event)">
    <div class="form-grid">
     <div class="field"><label>عنوان</label><input id="submissionTitle" required maxlength="180"></div>
-    <div class="field"><label>دسته‌بندی</label><select id="submissionCategory" required><option value="Gaming">گیمینگ</option><option value="Gym & Fitness">بدنسازی و فیتنس</option><option value="Sport">ورزش</option><option value="Books">کتاب و ادبیات</option><option value="Music">موسیقی</option><option value="Cinema">سینما</option><option value="Anime & Animation">انیمه و انیمیشن</option><option value="Technology">تکنولوژی و عصر دیجیتال</option><option value="Psychology">روان‌شناسی و توسعه فردی</option></select></div>
+    <div class="field"><label>دسته‌بندی</label><select id="submissionCategory" required><option value="Gaming">گیمینگ</option><option value="Gym & Fitness">بدنسازی و فیتنس</option><option value="Sport">ورزش</option><option value="Books">کتاب و ادبیات</option><option value="Music">موسیقی</option><option value="Cinema">سینما</option><option value="Anime & Animation">انیمه و انیمیشن</option><option value="Technology">تکنولوژی و عصر دیجیتال</option><option value="Psychology">روان‌شناسی و توسعه فردی</option><option value="Notes">یادداشت</option></select></div>
     <div class="field" style="grid-column:1/-1"><label>عکس کاور</label><input id="submissionImage" type="file" accept="image/*"><img id="submissionPreview" class="preview" alt="Preview"></div>
     <div class="field" style="grid-column:1/-1"><label>یه خلاصه</label><textarea id="submissionExcerpt" required maxlength="500"></textarea></div>
     <div class="field" style="grid-column:1/-1"><label>متن کامل</label><textarea id="submissionContent" required></textarea></div>
@@ -616,8 +617,11 @@ let pendingAvatarFile=null;
 const categoryNames={
  Gaming:"گیمینگ","Gym & Fitness":"بدنسازی و فیتنس",
  Sport:"ورزش",Books:"کتاب و ادبیات",Music:"موسیقی",Cinema:"سینما",Fitness:"فیتنس",
- "Anime & Animation":"انیمه و انیمیشن",Technology:"تکنولوژی و عصر دیجیتال",Psychology:"روان‌شناسی و توسعه فردی"
+ "Anime & Animation":"انیمه و انیمیشن",Technology:"تکنولوژی و عصر دیجیتال",Psychology:"روان‌شناسی و توسعه فردی",Notes:"یادداشت"
 };
+const legacyCategoryNames={"کتاب":"Books","کتاب و ادبیات":"Books","سینما":"Cinema","بازی":"Gaming","گیمینگ":"Gaming","ورزش":"Sport","موسیقی":"Music","یادداشت":"Notes","بدنسازی":"Gym & Fitness","بدنسازی و فیتنس":"Gym & Fitness","انیمه و انیمیشن":"Anime & Animation","تکنولوژی و عصر دیجیتال":"Technology","روان‌شناسی":"Psychology","روان‌شناسی و توسعه فردی":"Psychology"};
+function normalizeCategory(value){return legacyCategoryNames[value]||value||"";}
+function categoryLabel(value){const key=normalizeCategory(value);return categoryNames[key]||value||"مقاله";}
 
 const interestNames={
  Gaming:"بازی‌های موردعلاقه",
@@ -1276,7 +1280,7 @@ function renderPublicProfile(profile, interests, status=null, authoredArticles=[
    </section>`;
  });
 
-  const authoredMarkup = authoredArticles.length ? `<div class="article-grid">${authoredArticles.map((a,i)=>`<article class="article-card" onclick="closeModal('publicProfileModal');openArticle(${Number(a.id)})"><div class="article-cover">${a.cover_image_url?`<img src="${escapeHTML(a.cover_image_url)}" alt="" loading="lazy">`:""}</div><div class="article-body"><div class="article-meta"><span>${escapeHTML(categoryNames[a.category]||a.category||"مقاله")}</span><span>${new Date(a.created_at).toLocaleDateString("fa-IR")}</span></div><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.excerpt||"")}</p></div></article>`).join("")}</div>` : `<div class="interest-empty">هنوز مقاله‌ای منتشر نکرده.</div>`;
+  const authoredMarkup = authoredArticles.length ? `<div class="article-grid">${authoredArticles.map((a,i)=>`<article class="article-card" onclick="closeModal('publicProfileModal');openArticle(${Number(a.id)})"><div class="article-cover">${a.cover_image_url?`<img src="${escapeHTML(a.cover_image_url)}" alt="" loading="lazy">`:""}</div><div class="article-body"><div class="article-meta"><span>${escapeHTML(categoryLabel(a.category))}</span><span>${new Date(a.created_at).toLocaleDateString("fa-IR")}</span></div><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.excerpt||"")}</p></div></article>`).join("")}</div>` : `<div class="interest-empty">هنوز مقاله‌ای منتشر نکرده.</div>`;
 
  document.getElementById("publicProfileContent").innerHTML = `
   <div class="profile-hero">
@@ -1375,7 +1379,7 @@ function articleCard(a,i=0,showAuthor=false){
   <article class="article-card reveal" style="--d:${(i%3)*70}ms" onclick="openArticle(${Number(a.id)})">
    <div class="article-cover">${a.cover_image_url?`<img src="${escapeHTML(a.cover_image_url)}" alt="" loading="lazy" decoding="async">`:""}</div>
    <div class="article-body">
-    <div class="article-meta"><span>${escapeHTML(categoryNames[a.category]||a.category||"مقاله")}</span><span>${new Date(a.created_at).toLocaleDateString("fa-IR")}</span></div>
+    <div class="article-meta"><span>${escapeHTML(categoryLabel(a.category))}</span><span>${new Date(a.created_at).toLocaleDateString("fa-IR")}</span></div>
     <h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.excerpt||"بزن تا بقیه‌ش رو بخونی.")}</p>
     <div class="article-foot">${by}<span class="readmore">ادامه‌ش رو بخون</span></div>
    </div>
@@ -1387,7 +1391,7 @@ function renderArticles(){
  const query=(document.getElementById("searchInput")?.value||"").toLowerCase().trim();
  const filtered=articles.filter(a=>{
   if(isOthers(a))return false;
-  const matchesCategory=selectedCategory==="all"||a.category===selectedCategory;
+  const matchesCategory=selectedCategory==="all"||normalizeCategory(a.category)===selectedCategory;
   const text=(a.title+" "+(a.excerpt||"")+" "+(a.content||"")).toLowerCase();
   return matchesCategory&&text.includes(query);
  });
@@ -1471,7 +1475,7 @@ async function openArticle(id){
   if(!author && article.author_id){const found=await db.from("profiles").select("user_id,username,display_name,avatar_url") .eq("user_id",article.author_id).maybeSingle();author=found.data||null;if(author)profilesById[article.author_id]=author;}
   const authorLine=authorBadge(author,article.author_id);
  document.getElementById("articleContent").innerHTML=`
-  <div class="tag">${escapeHTML(categoryNames[article.category]||article.category||"ARTICLE")}</div>
+  <div class="tag">${escapeHTML(categoryLabel(article.category))}</div>
   <h1>${escapeHTML(article.title)}</h1>
   ${authorLine}
   <div class="article-actions"><button class="btn" type="button" onclick="shareCurrentArticle()">اشتراک‌گذاری مقاله ↗</button></div>
