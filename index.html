@@ -677,6 +677,10 @@ function updateAuthMode(){
  const signup=authMode==="signup";
  document.getElementById("authTitle").textContent=signup?"ساختن حساب":"ورود به حساب";
  document.getElementById("signupFields").classList.toggle("hidden",!signup);
+ // فیلدهای ثبت‌نام هنگام ورود غیرفعال باشند تا اعتبارسنجی مرورگر جلوی ورود را نگیرد.
+ document.querySelectorAll("#signupFields input").forEach(input=>{
+  input.disabled=!signup;
+ });
  document.getElementById("authSubmit").textContent=signup?"عضویت":"ورود";
  document.getElementById("switchAuthButton").textContent=signup?"حساب دارم":"حساب جدید می‌خوام";
 }
