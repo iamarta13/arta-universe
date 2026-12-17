@@ -405,8 +405,9 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <article class="category-card reveal" onclick="filterCategory('Books')"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85" alt="Books"><div class="category-info"><small>04 / BOOKS</small><h3>کتاب و ادبیات</h3><span>داستان، اندیشه و ادبیات</span></div></article>
   <article class="category-card reveal" onclick="filterCategory('Music')"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="Music"><div class="category-info"><small>05 / MUSIC</small><h3>موسیقی</h3><span>صدا، ریتم و احساس</span></div></article>
   <article class="category-card reveal" onclick="filterCategory('Cinema')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=85" alt="Cinema"><div class="category-info"><small>06 / CINEMA</small><h3>سینما</h3><span>روایت، تصویر و هنر</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Anime & Animation')"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=85" alt="Anime and Animation"><div class="category-info"><small>07 / ANIME & ANIMATION</small><h3>انیمه و انیمیشن</h3><span>جهان‌های خیال‌انگیز و هنر پویانمایی</span></div></article>
   <article class="category-card reveal" onclick="filterCategory('Technology')"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Technology"><div class="category-info"><small>07 / TECHNOLOGY</small><h3>تکنولوژی و عصر دیجیتال</h3><span>فناوری، نوآوری و دنیای دیجیتال</span></div></article>
-  <article class="category-card reveal" onclick="filterCategory('Psychology')"><img src="https://images.unsplash.com/photo-1499750320107-5fef28a66643?auto=format&fit=crop&w=900&q=85" alt="Psychology"><div class="category-info"><small>08 / PSYCHOLOGY</small><h3>روان‌شناسی و توسعه فردی</h3><span>شناخت ذهن، رشد و خودشناسی</span></div></article>
+  <article class="category-card reveal" onclick="filterCategory('Psychology')"><img src="https://images.unsplash.com/photo-1499750320107-5fef28a66643?auto=format&fit=crop&w=900&q=85" alt="Psychology"><div class="category-info"><small>09 / PSYCHOLOGY</small><h3>روان‌شناسی و توسعه فردی</h3><span>شناخت ذهن، رشد و خودشناسی</span></div></article>
  </div>
 </section>
 
@@ -429,6 +430,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <button onclick="filterCategory('Books',this)">کتاب</button>
   <button onclick="filterCategory('Music',this)">موسیقی</button>
   <button onclick="filterCategory('Cinema',this)">سینما</button>
+  <button onclick="filterCategory('Anime & Animation',this)">انیمه و انیمیشن</button>
   <button onclick="filterCategory('Technology',this)">تکنولوژی و عصر دیجیتال</button>
   <button onclick="filterCategory('Psychology',this)">روان‌شناسی</button>
  </div>
@@ -450,7 +452,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
   <form id="submissionForm" onsubmit="submitArticle(event)">
    <div class="form-grid">
     <div class="field"><label>عنوان</label><input id="submissionTitle" required maxlength="180"></div>
-    <div class="field"><label>دسته‌بندی</label><select id="submissionCategory" required><option value="Gaming">گیمینگ</option><option value="Gym & Fitness">بدنسازی و فیتنس</option><option value="Sport">ورزش</option><option value="Books">کتاب و ادبیات</option><option value="Music">موسیقی</option><option value="Cinema">سینما</option><option value="Technology">تکنولوژی و عصر دیجیتال</option><option value="Psychology">روان‌شناسی و توسعه فردی</option></select></div>
+    <div class="field"><label>دسته‌بندی</label><select id="submissionCategory" required><option value="Gaming">گیمینگ</option><option value="Gym & Fitness">بدنسازی و فیتنس</option><option value="Sport">ورزش</option><option value="Books">کتاب و ادبیات</option><option value="Music">موسیقی</option><option value="Cinema">سینما</option><option value="Anime & Animation">انیمه و انیمیشن</option><option value="Technology">تکنولوژی و عصر دیجیتال</option><option value="Psychology">روان‌شناسی و توسعه فردی</option></select></div>
     <div class="field" style="grid-column:1/-1"><label>عکس کاور</label><input id="submissionImage" type="file" accept="image/*"><img id="submissionPreview" class="preview" alt="Preview"></div>
     <div class="field" style="grid-column:1/-1"><label>یه خلاصه</label><textarea id="submissionExcerpt" required maxlength="500"></textarea></div>
     <div class="field" style="grid-column:1/-1"><label>متن کامل</label><textarea id="submissionContent" required></textarea></div>
@@ -541,6 +543,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
     <option value="Books">کتاب‌های موردعلاقه</option>
     <option value="Sport">ورزش‌های موردعلاقه</option>
     <option value="Cinema">فیلم و سریال</option>
+    <option value="Anime & Animation">انیمه و انیمیشن</option>
     <option value="Music">موسیقی و هنرمندان</option>
     <option value="Fitness">فیتنس و تمرین</option>
     <option value="Technology">تکنولوژی و ابزارهای دیجیتال</option>
@@ -594,7 +597,7 @@ let pendingAvatarFile=null;
 const categoryNames={
  Gaming:"گیمینگ","Gym & Fitness":"بدنسازی و فیتنس",
  Sport:"ورزش",Books:"کتاب و ادبیات",Music:"موسیقی",Cinema:"سینما",Fitness:"فیتنس",
- Technology:"تکنولوژی و عصر دیجیتال",Psychology:"روان‌شناسی و توسعه فردی"
+ "Anime & Animation":"انیمه و انیمیشن",Technology:"تکنولوژی و عصر دیجیتال",Psychology:"روان‌شناسی و توسعه فردی"
 };
 
 const interestNames={
@@ -602,6 +605,7 @@ const interestNames={
  Books:"کتاب‌های موردعلاقه",
  Sport:"ورزش‌های موردعلاقه",
  Cinema:"فیلم و سریال",
+ "Anime & Animation":"انیمه و انیمیشن",
  Music:"موسیقی و هنرمندان",
  Fitness:"فیتنس و تمرین",
  Technology:"تکنولوژی و دنیای دیجیتال",
@@ -613,6 +617,7 @@ const suggestions={
  Books:["1984 — George Orwell","The Alchemist","Crime and Punishment","The Little Prince","The Great Gatsby"],
  Sport:["Formula 1","Football","Basketball","Tennis","Boxing"],
  Cinema:["The Dark Knight","Interstellar","Avengers: Doomsday","The Walking Dead","Inception"],
+ "Anime & Animation":["انیمه‌های سریالی","فیلم‌های انیمه","انیمیشن‌های سینمایی","انیمیشن‌های کوتاه","مانگا و اقتباس‌ها"],
  Music:["Michael Jackson","The Weeknd","NF","Eminem","Queen"],
  Fitness:["Bodybuilding","Powerlifting","Calisthenics","Running","Weight Training"],
  Technology:["هوش مصنوعی","برنامه‌نویسی","گجت‌ها","امنیت دیجیتال","نوآوری"],
