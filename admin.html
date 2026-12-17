@@ -1,3 +1,5 @@
+```
+
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -431,6 +433,7 @@ async function approveSubmission(id){
  if(error){alert(error.message);return;}
  if(s.status!=='pending'){alert('این مقاله قبلاً بررسی شده است.');return;}
  const {data:article,error:insertError}=await db.from('articles').insert({
+  user_id:s.user_id,
   title:s.title,
   category:s.category,
   excerpt:s.excerpt,
@@ -517,3 +520,4 @@ restoreSession();
 </script>
 </body>
 </html>
+```
