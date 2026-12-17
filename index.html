@@ -363,6 +363,7 @@ footer .logo-word{font-size:26px;margin-bottom:6px}
    <button class="btn" id="authButton" onclick="openAuth()">ورود / عضویت</button>
    <button class="iconbtn hidden" id="profileButton" onclick="showProfile()" aria-label="پروفایل">◎</button>
    <button class="btn hidden" id="logoutButton" onclick="logout()">خروج</button>
+   <a class="btn hidden" id="adminButton" href="/admin.html">مدیریت سایت</a>
    <button class="iconbtn mobilemenu" onclick="document.getElementById('categories').scrollIntoView()" aria-label="منو">☰</button>
   </div>
  </div>
@@ -551,7 +552,7 @@ const SUPABASE_URL="https://zfjgkefuctgjpaddaimj.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmamdrZWZ1Y3RnanBhZGRhaW1qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDE1MTEsImV4cCI6MjExMzAxNzUxMX0.31JZJJBx4p-HpWYzvd5iGi4q6Hw52tAoy1YAf803d64";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null,currentProfile=null,articles=[],selectedCategory="all",currentArticle=null,authMode="login";
+let currentUser=null,currentProfile=null,currentIsAdmin=false,articles=[],selectedCategory="all",currentArticle=null,authMode="login";
 let editingInterests=[];
 let pendingAvatarFile=null;
 
@@ -631,11 +632,24 @@ async function ensureProfile(user){
  currentProfile=created||{user_id:user.id,username:generated};
 }
 
+async function checkAdminStatus(){
+ currentIsAdmin=false;
+ if(!currentUser)return false;
+ const {data,error}=await db.rpc("is_site_admin");
+ if(error){console.warn("Admin status check failed:",error.message);return false;}
+ currentIsAdmin=data===true;
+ return currentIsAdmin;
+}
+
 async function refreshSession(){
  const {data}=await db.auth.getSession();
  currentUser=data.session?.user||null;
  currentProfile=null;
- if(currentUser)await ensureProfile(currentUser);
+ currentIsAdmin=false;
+ if(currentUser){
+  await ensureProfile(currentUser);
+  await checkAdminStatus();
+ }
  updateAccountUI();
 }
 
@@ -645,6 +659,7 @@ function updateAccountUI(){
  document.getElementById("authButton").classList.toggle("hidden",logged);
  document.getElementById("profileButton").classList.toggle("hidden",!logged);
  document.getElementById("logoutButton").classList.toggle("hidden",!logged);
+ document.getElementById("adminButton").classList.toggle("hidden",!logged||!currentIsAdmin);
  document.getElementById("submitLoginNotice").classList.toggle("hidden",logged);
  document.getElementById("submissionForm").classList.toggle("hidden",!logged);
  document.getElementById("commentLoginNotice").classList.toggle("hidden",logged);
@@ -685,13 +700,17 @@ async function submitAuth(event){
   showMessage("authMessage","حسابت ساخته شد. اگه تأیید ایمیل فعاله، ایمیلت رو تأیید کن و بعد وارد شو.");return;
  }
  currentUser=result.data.user;
- if(currentUser)await ensureProfile(currentUser);
+ currentIsAdmin=false;
+ if(currentUser){
+  await ensureProfile(currentUser);
+  await checkAdminStatus();
+ }
  updateAccountUI();closeModal("authModal");
 }
 
 async function logout(){
  await db.auth.signOut();
- currentUser=null;currentProfile=null;
+ currentUser=null;currentProfile=null;currentIsAdmin=false;
  updateAccountUI();goHome();
 }
 
@@ -1366,12 +1385,15 @@ async function sendComment(event){
 
 db.auth.onAuthStateChange((event,session)=>{
  currentUser=session?.user||null;
+ currentIsAdmin=false;
  if(!currentUser){
   currentProfile=null;updateAccountUI();
  }else{
+  const sessionUser=currentUser;
   setTimeout(async()=>{
-   await ensureProfile(currentUser);
-   updateAccountUI();
+   await ensureProfile(sessionUser);
+   await checkAdminStatus();
+   if(currentUser?.id===sessionUser.id)updateAccountUI();
   },0);
  }
 });
